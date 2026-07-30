@@ -8,47 +8,20 @@ let profit=0
 let tempPrice= prices[0]
 let tempDay=0
 
-
-
-
-
-
-
-    {
- if(found==false){
-    if(prices[i]<prices[i+1]){
-        buy=prices[i]
-        buyday=i
-        sell=prices[i+1]
-        sellday=i+1
-        profit=sell-buy
-        
-        
+for(let i=0;i<prices.length;i++){
+    if(prices[i]-tempPrice>profit){
+        profit=prices[i]-tempPrice
+        buy=tempPrice
+        buyday=tempDay
+        sell=prices[i]  
+        sellday=i  
     }
-    else{
-        buy=prices[i+1]
-        sell=buy
-        sellday=i+1
-        buyday=i+1
+    if(prices[i]<tempPrice){
+        tempPrice=prices[i]
+        tempDay=i
     }
-    found=true
- }
- else {
-    if(prices[i]<=buy){
-        buy=prices[i]
-        buyday=i
-        
-    }
-    if(prices[i+1]-buy >= profit){
-        
-        sell=prices[i+1]
-        sellday=i+1
-        profit=prices[i+1]-buy
-    }
-   
- }
+}
 
- }
  if(prices.length<1){
     console.log("There is no product to buy or sell");  
  }
